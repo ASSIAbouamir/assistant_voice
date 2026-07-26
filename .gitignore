@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+guardian.key
+.antigravity-ide/
+.gemini/
+.agents/
+*.log

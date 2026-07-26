@@ -1,0 +1,21 @@
+{
+  "reputation": {
+    "chrome.exe": 95,
+    "notepad.exe": 100,
+    "cmd.exe": 70,
+    "explorer.exe": 95,
+    "powershell.exe": 50,
+    "system_agent": 98,
+    "automation_agent": 90,
+    "file_agent": 95,
+    "performanceagent": 90.5,
+    "memoryagent": 86.0,
+    "personalagent": 100.0,
+    "automationagent": 88.5,
+    "systemagent": 96.0,
+    "fileagent": 93.0,
+    "visionagent": 81.0,
+    "emotionalagent": 85.5
+  },
+  "trust_level": "Autonomous"
+}
