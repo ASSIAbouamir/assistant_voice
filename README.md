@@ -14,7 +14,7 @@ A voice and text assistant for Windows. A central orchestrator sends each reques
 - Voice or typed commands, with spoken answers
 - Request planning with a local LLM (Ollama), or keyword rules when it is not running
 - Agents that share events through a common bus, shown live in the interface
-- Memory and user profile encrypted on disk
+- Command memory and user profile encrypted on disk
 - Permission checks before sensitive commands
 
 ## Architecture
@@ -29,7 +29,7 @@ flowchart TD
     S --> A3[Automation, Vision, Operator]
     S --> A4[Personal, Emotional, Memory]
     O <--> L[Ollama or Groq]
-    A4 <--> D[(Encrypted local files)]
+    A4 <--> D[(Local files)]
 ```
 
 | Path | Role |
@@ -58,6 +58,7 @@ All API keys in `.env` are optional. Fill in only the services you use. For loca
 ## Security
 
 - Never publish `.env`, `guardian.key` or the personal JSON files. They are listed in `.gitignore`.
+- The activity graph, `digital_twin_memory.json`, is stored without encryption.
 - The assistant can run system commands and change files. Read a command before you approve it.
 - The command filter blocks a short list of known dangerous patterns. It does not replace your attention.
 
