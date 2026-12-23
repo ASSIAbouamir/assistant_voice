@@ -5,3 +5,11 @@ guardian.key
 .gemini/
 .agents/
 *.log
+
+# Secrets and personal data written at runtime
+.env
+user_profile.json
+memory_database.json
+digital_twin_memory.json
+life_os_context.json
+project_context.json

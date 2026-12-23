@@ -125,7 +125,7 @@ class AutomationAgent(BaseAgent):
             
             try:
                 sender_email = 'assialsm0@gmail.com'
-                sender_password = '2002&2001'
+                sender_password = os.getenv("SMTP_PASSWORD", "")
                 
                 message = MIMEMultipart()
                 message['From'] = sender_email
@@ -477,7 +477,7 @@ class AutomationAgent(BaseAgent):
             else:
                 # Find in standard locations
                 found_path = None
-                for d in search_dirs:
+                for d in (os.getcwd(), downloads_dir, os.path.expanduser("~/Documents")):
                     test_path = os.path.join(d, pdf_file)
                     if os.path.exists(test_path):
                         found_path = test_path
@@ -553,7 +553,7 @@ class AutomationAgent(BaseAgent):
         elif "weather" in command or "meteo" in command or "température" in command:
             logs.append("Fetching weather data...")
             url = "http://api.weatherapi.com/v1/current.json"
-            api_key = "bcd0c56fc6a34994a94181909230105"
+            api_key = os.getenv("WEATHERAPI_KEY", "")
             city_name = "Safi"
             match = re.search(r"(?:weather|meteo|température|temperature)(?:\s+(?:in|at|à|a))?\s+(\w+)", command, re.IGNORECASE)
             if match:
@@ -579,7 +579,7 @@ class AutomationAgent(BaseAgent):
         elif any(kw in command for kw in ["where i am", "where we are", "location", "gps", "gps coordinate", "coordonnées gps", "où suis-je", "ou suis je"]):
             if "gps" in command or "coordinate" in command or "coordonnées" in command:
                 logs.append("Querying GPS coordinates via OpenCage API...")
-                api_key = '0992fadc446a462dae204be0fd7e11e5'
+                api_key = os.getenv("OPENCAGE_API_KEY", "")
                 location_query = command
                 for kw in ["gps coordinate for", "gps coordinates for", "coordonnées gps de", "coordonnées gps pour", "gps coordinate", "gps coordinates", "coordonnées gps", "gps", "search for", "find"]:
                     location_query = location_query.replace(kw, "")
@@ -599,7 +599,7 @@ class AutomationAgent(BaseAgent):
                         response = f"Les coordonnées GPS de {location_name} sont : Latitude {lat}, Longitude {lng}."
                     else:
                         # Fallback to OpenCage
-                        api_key = '0992fadc446a462dae204be0fd7e11e5'
+                        api_key = os.getenv("OPENCAGE_API_KEY", "")
                         oc_url = f'https://api.opencagedata.com/geocode/v1/json?q={location_query}&key={api_key}'
                         oc_res = requests.get(oc_url, timeout=5)
                         if oc_res.status_code == 200 and len(oc_res.json().get('results', [])) > 0:
@@ -641,7 +641,7 @@ class AutomationAgent(BaseAgent):
         # 17. Spoonacular Recipe search
         elif "recipe" in command or "recette" in command:
             logs.append("Querying recipes from Spoonacular API...")
-            api_key = "17a051eca3164eb59e3488385f632da5"
+            api_key = os.getenv("SPOONACULAR_API_KEY", "")
             recipe_query = "pizza"
             match = re.search(r"(?:recipe|recette)(?:\s+(?:for|de|du))?\s+(.+)$", command, re.IGNORECASE)
             if match:

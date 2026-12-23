@@ -526,7 +526,6 @@ class SystemAgent(BaseAgent):
             if package_id:
                 logs.append(f"Attempting to install {software_name} via winget...")
                 response = f"J'installe {software_name} pour vous, boss. Veuillez patienter pendant l'installation silencieuse..."
-                import subprocess
                 try:
                     cmd = f"winget install --id {package_id} --silent --accept-source-agreements --accept-package-agreements"
                     subprocess.Popen(cmd, shell=True)

@@ -21,3 +21,4 @@ PyAutoGUI
 openai
 pycaw
 pypdf
+python-dotenv

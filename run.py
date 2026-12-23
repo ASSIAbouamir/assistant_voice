@@ -1,3 +1,10 @@
+try:  # Load API keys from a local .env file when python-dotenv is installed
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
 import os
 import sys
 import time
