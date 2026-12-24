@@ -278,10 +278,10 @@ class PersonalAgent(BaseAgent):
                         "content": "Tu es Guardian AI, un assistant de bureau intelligent, chaleureux et humanoid. Réponds toujours en français de manière amicale, vivante et concise (maximum 2-3 phrases)."
                     }
                     payload = {
-                        "model": "llama-3.1-8b-instant",
+                        "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                         "messages": [system_prompt] + self.chat_history,
                         "temperature": 0.7,
-                        "max_tokens": 150
+                        "max_tokens": 1150
                     }
                     response_api = requests.post(url, headers=headers, json=payload, timeout=5)
                     if response_api.status_code == 200:

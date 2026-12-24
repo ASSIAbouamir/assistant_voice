@@ -1,104 +1,79 @@
-# Guardian AI — Directeur Exécutif Autonome
+# Guardian AI, a multi-agent desktop assistant
 
-![Guardian AI Interface](assistant_gui.png)
+[![CI](https://github.com/ASSIAbouamir/assistant_voice/actions/workflows/ci.yml/badge.svg)](https://github.com/ASSIAbouamir/assistant_voice/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![PyQt5](https://img.shields.io/badge/interface-PyQt5-green)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
-## 👁️ Vision et Positionnement
-Guardian AI n’est pas un simple assistant vocal ou un outil de productivité. C’est le **Directeur Exécutif Autonome** de votre ordinateur : un système multi-agents doté d’une conscience contextuelle profonde, capable d’observer, d’anticiper, de décider et d’agir en temps réel tout en respectant la souveraineté de l’utilisateur.
+A voice and text assistant for Windows. A central orchestrator sends each request to a specialised agent: files, system, e-mail, vision, projects and more. [Version française](README.fr.md)
 
-Là où Siri, Copilot ou ChatGPT Desktop attendent une commande explicite, Guardian AI opère comme un véritable OS intelligent superposé : il comprend l’intention implicite, apprend vos habitudes, protège proactivement et optimise continuellement. Il transforme le PC en une entité semi-autonome, tout en gardant l’humain au centre de la boucle de décision.
+![Guardian AI interface](assistant_gui.png)
 
-> 💡 **Slogan :** « Votre PC ne travaille plus pour vous. Il pense avec vous. »
+## Features
 
----
+- Voice or typed commands, with spoken answers
+- Request planning with a local LLM (Ollama), or keyword rules when it is not running
+- Agents that share events through a common bus, shown live in the interface
+- Command memory and user profile encrypted on disk
+- Permission checks before sensitive commands
 
-## 🏗️ Architecture Multi-Agents (Version Réelle & Implémentée)
+## Architecture
 
-Le système est orchestré par un cœur intelligent central (**Orchestrator Core**) qui reçoit les entrées vocales ou textuelles, vérifie la sécurité via un **Security Engine** et collabore avec des agents spécialisés pour accomplir des tâches complexes.
-
-```text
-                  Guardian AI (Orchestrator Core V2)
-                                │
-          ┌────────────────────┼────────────────────┐
-          │                    │                    │
-   System & Context Layer   Security & Trust Layer   User & Experience Layer
-          │                    │                    │
-   ┌──────┴──────┐      ┌──────┴──────┐      ┌──────┴──────┐
-   │             │      │             │      │             │
-FileAgent     SystemAgent  SecurityAgent  VisionAgent   PersonalAgent
-MemoryAgent   ProjectAgent                 EmotionalAgent ArchitectAgent
-PerformanceAgent RecoveryAgent             AutomationAgent
+```mermaid
+flowchart TD
+    U[Voice or text] --> G[PyQt5 interface]
+    G --> O[Orchestrator]
+    O --> S{Security check}
+    S --> A1[System, Performance, Recovery]
+    S --> A2[File, Project, Architect]
+    S --> A3[Automation, Vision, Operator]
+    S --> A4[Personal, Emotional, Memory]
+    O <--> L[Ollama or Groq]
+    A4 <--> D[(Local files)]
 ```
 
----
+| Path | Role |
+| --- | --- |
+| `run.py` | Main application |
+| `core/` | Orchestrator, event bus, security, memory |
+| `agents/` | Specialised agents |
+| `voice/`, `personality/`, `autonomy/` | Speech, tone, proactive behaviour |
+| `Sidi-Darija/` | Tools to prepare a Moroccan Darija voice dataset |
+| `main1.py`, `test.py` | Earlier versions, kept for reference |
 
-## 🤖 Liste Détaillée des Agents Réels
+## Quick start
 
-Voici la liste des agents répertoriés dans le dossier [agents/](file:///c:/Users/utiliser/Downloads/assistant_voice-main/assistant_voice-main/agents) :
+Requires Windows, Python 3.10 or later and a microphone.
 
-1. **`SystemAgent`** : Contrôle et effectue des audits du système d'exploitation, gère l'état du matériel, lance les applications externes et exécute les lignes de commande de manière sécurisée.
-2. **`AutomationAgent`** : Automatise des routines répétitives (emails via SMTP, tâches chronobiotiques planifiées, scripts personnalisés).
-3. **`FileAgent`** : Recherche, indexe sémantiquement et organise des fichiers ou dossiers locaux au sein du système.
-4. **`MemoryAgent`** : Synchronise la mémoire partagée et assure la liaison avec le double numérique (*Digital Twin*) en gérant l'historique et les graphes de connaissances.
-5. **`PerformanceAgent`** : Analyse la consommation des ressources système (CPU, RAM, stockage, température) et applique des optimisations de cache (Auto-Heal) pour libérer de l'espace.
-6. **`VisionAgent`** : Permet la compréhension de l'écran en temps réel (OCR, capture d'écran via `Pillow`, clics simulés via `PyAutoGUI`).
-7. **`RecoveryAgent`** : Crée des points de restauration (*snapshots* de l'espace de travail) et orchestre un système de restauration en un clic en cas de crash.
-8. **`PersonalAgent`** : Analyse le comportement de l'utilisateur, suit ses préférences et propose des recommandations personnalisées pour l'environnement de travail.
-9. **`ProjectAgent`** : Analyse les dépôts de code (historique Git, dépendances actives) pour obtenir un contexte de développement sur le projet en cours.
-10. **`EmotionalAgent`** : Détecte l'humeur ou le niveau de stress de l'utilisateur à partir des messages ou du rythme de saisie pour adapter les paramètres vocaux de réponse (TTS).
-11. **`ArchitectAgent`** : Conçoit des plans d'architecture de code et suggère des structures d'optimisation de workspace pour le développement.
-12. **`SecurityAgent` (AI Permission Manager)** : Évalue les commandes demandées et applique une politique stricte d'autorisation pour empêcher les actions malveillantes.
-
----
-
-## 🛠️ Aspects Techniques Innovants
-* **Orchestration Cognitive par LLM** : L'Orchestrateur interroge en priorité une instance locale de **Ollama** (`http://localhost:11434`) pour planifier et découper les requêtes de l'utilisateur en étapes logiques distribuées aux agents. Si Ollama n'est pas détecté, le système bascule sur un routeur basé sur des règles locales.
-* **Architecture Événementielle (Event Bus)** : Tous les agents communiquent par événements de manière décentralisée via un bus global, permettant de tracer graphiquement leur réflexion (*Chain of Thought*) en direct sur l'interface graphique (HUD).
-* **Interface Futuriste HUD (Sci-Fi)** : Une interface graphique interactive développée avec PyQt5 qui affiche un terminal en temps réel, des graphiques de charge système, des notifications dynamiques (Toast Popups) et un avatar vocal animé.
-
----
-
-## 🚀 Guide d'Installation et Lancement
-
-### Prérequis
-* **Python 3.8** ou version ultérieure installée.
-* Un microphone configuré (requis par l'agent de reconnaissance vocale `SpeechRecognition`).
-
-### Étape 1 : Cloner le projet et se positionner dans le dossier
 ```bash
-cd assistant_voice-main/assistant_voice-main
-```
-
-### Étape 2 : Installer les bibliothèques requises
-Installez les dépendances via le fichier [requirements.txt](file:///c:/Users/utiliser/Downloads/assistant_voice-main/assistant_voice-main/requirements.txt) :
-```bash
+git clone https://github.com/ASSIAbouamir/assistant_voice.git
+cd assistant_voice
 pip install -r requirements.txt
-```
-> 💡 *Note : Si vous rencontrez un problème d'installation de `PyAudio`, vous pouvez utiliser le fichier `.whl` adapté à votre version de Python ou l'installer via votre gestionnaire de paquets système.*
-
-### Étape 3 (Recommandé) : Lancer Ollama pour l'orchestration IA
-Pour exploiter la décomposition intelligente des tâches :
-1. Téléchargez et lancez [Ollama](https://ollama.com).
-2. Téléchargez un modèle de langage compatible (ex. `llama3` ou `mistral`) :
-   ```bash
-   ollama run llama3
-   ```
-3. L'Orchestrateur détectera automatiquement l'instance d'Ollama au lancement. Si Ollama n'est pas actif, le projet fonctionnera toujours en mode dégradé avec un routeur par mots-clés.
-
-### Étape 4 : Lancer l'application
-Démarrez l'application principale :
-```bash
+copy .env.example .env
 python run.py
 ```
 
-### Note de Développement (Ressources Qt)
-Si vous modifiez les ressources graphiques (fichiers dans `rec.qrc`), compilez à nouveau le fichier de ressources pour PyQt5 :
+All API keys in `.env` are optional. Fill in only the services you use. For local planning, install [Ollama](https://ollama.com) and run `ollama run llama3`.
+
+## Security
+
+- Never publish `.env`, `guardian.key` or the personal JSON files. They are listed in `.gitignore`.
+- The activity graph, `digital_twin_memory.json`, is stored without encryption.
+- The assistant can run system commands and change files. Read a command before you approve it.
+- The command filter blocks a short list of known dangerous patterns. It does not replace your attention.
+
+## Tests
+
 ```bash
-pyrcc5 rec.qrc -o rec_rc.py
+pip install pytest ruff cryptography
+ruff check .
+pytest
 ```
 
-## 🎯 Positionnement Marché
-Guardian AI se distingue par :
-1. Son passage d'**assistant réactif** à **directeur proactif**.
-2. L'**AI Permission Manager** comme nouveau standard de sécurité contextuelle.
-3. Le **Desktop Digital Twin** comme interface de connaissance sémantique.
-4. L'équilibre parfait entre autonomie et contrôle humain (niveaux de confiance réglables : *Observateur → Conseiller → Directeur → Autonome*).
+The tests cover the encryption of local data and check that no credential is written in the code. The interface and voice features are not tested automatically.
+
+## Author
+
+**Assia Bouamir** · [GitHub](https://github.com/ASSIAbouamir) · [LinkedIn](https://www.linkedin.com/in/assiabouamir)
+
+Released under the [MIT License](LICENSE).

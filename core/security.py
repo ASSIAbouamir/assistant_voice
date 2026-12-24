@@ -30,8 +30,9 @@ class SecurityEngine:
             if HAS_CRYPTO:
                 self.key = Fernet.generate_key()
             else:
-                # Fallback simple base64 key
-                self.key = b"guardian_secret_key_placeholder_12345="
+                # Without `cryptography`, still use a random key: a fixed key in the
+                # source code would let anyone read the saved files.
+                self.key = base64.urlsafe_b64encode(os.urandom(32))
             with open(self.key_path, "wb") as f:
                 f.write(self.key)
 

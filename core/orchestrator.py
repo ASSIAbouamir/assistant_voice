@@ -180,7 +180,7 @@ class Orchestrator:
         if groq_key:
             try:
                 payload = {
-                    "model": "llama-3.1-8b-instant",
+                    "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.0
                 }

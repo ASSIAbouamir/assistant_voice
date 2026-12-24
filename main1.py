@@ -1,3 +1,10 @@
+try:  # Load API keys from a local .env file when python-dotenv is installed
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
 import pygame
 from PyQt5 import QtWidgets, QtCore
 from PyQt5.QtGui import QMovie, QPixmap, QFont
@@ -236,7 +243,7 @@ def condition():
 
 def send_mail(to, subject, body):
     sender_email = 'assialsm0@gmail.com'
-    sender_password = '2002&2001'
+    sender_password = os.getenv("SMTP_PASSWORD", "")
     recipient_email = to
 
     # create a message object
@@ -404,8 +411,8 @@ def run():
 
             elif "get image" in command:
                 # API request parameters
-                api_key = 'AIzaSyDTLHGEl8jRmh3KSLrqvgnEzgUCddHSly4'
-                search_engine_id = 'd0fdb748dcbe54f2c'
+                api_key = os.getenv("GOOGLE_API_KEY", "")
+                search_engine_id = os.getenv("GOOGLE_SEARCH_ENGINE_ID", "")
                 speak("who you want to get his image ")
                 search_term = input("enter the name ")
                 num_results = 1
@@ -507,7 +514,7 @@ def run():
                 # Requête à l'API
                 #
                 # pour obtenir les détails de la recette
-                api_key = "17a051eca3164eb59e3488385f632da5"
+                api_key = os.getenv("SPOONACULAR_API_KEY", "")
                 recipe_query = recipe_suggestion.split("\n")[0]
                 recipe_url = f"https://api.spoonacular.com/recipes/complexSearch?query={recipe_query}&apiKey={api_key}"
                 recipe_response = requests.get(recipe_url)
@@ -534,8 +541,8 @@ def run():
                     # speak(f"{i+1}. {step}")
 
             elif 'time' in command:
-                time = datetime.datetime.now().strftime('%I:%M %p')
-                speak('Current time is ' + time)
+                current_time = datetime.datetime.now().strftime('%I:%M %p')
+                speak('Current time is ' + current_time)
             elif 'great job' in command:
                 speak('Thank you! Let me know if you need further assistance.')
 
@@ -613,7 +620,7 @@ def run():
             elif "send an email" in command:
 
                 # Define your Sendinblue API key
-                API_KEY = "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"
+                API_KEY = os.getenv("SENDINBLUE_API_KEY", "")
                 # Define the API endpoint
                 url = "https://api.sendinblue.com/v3/smtp/email"
 
@@ -665,7 +672,7 @@ def run():
                 url = "http://api.weatherapi.com/v1/current.json"
 
                 # Your API key from Weather API
-                api_key = "bcd0c56fc6a34994a94181909230105"
+                api_key = os.getenv("WEATHERAPI_KEY", "")
 
                 # Your city's name
                 speak("please which city do you know his tempurature")
@@ -694,7 +701,7 @@ def run():
 
             elif 'gps coordinate' in command:
                 # Your API key from OpenCage Geocoding API
-                api_key = '0992fadc446a462dae204be0fd7e11e5'
+                api_key = os.getenv("OPENCAGE_API_KEY", "")
                 location = 'safi , Maroc'
 
                 # The API endpoint for geocoding

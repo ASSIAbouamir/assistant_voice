@@ -126,13 +126,13 @@ class OperatorAgent(BaseAgent):
                     "Content-Type": "application/json"
                 }
                 payload = {
-                    "model": "llama-3.1-8b-instant",
+                    "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                     "messages": [
                         {"role": "system", "content": "You are a master workstation orchestrator."},
                         {"role": "user", "content": prompt}
                     ],
                     "temperature": 0.1,
-                    "max_tokens": 400
+                    "max_tokens": 1400
                 }
                 response = requests.post(url, headers=headers, json=payload, timeout=6)
                 if response.status_code == 200:
