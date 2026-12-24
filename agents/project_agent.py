@@ -22,13 +22,13 @@ def query_ai_model(prompt: str, system_prompt: str = "You are a coding assistant
                 "Content-Type": "application/json"
             }
             payload = {
-                "model": "llama-3.1-8b-instant",
+                "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": prompt}
                 ],
                 "temperature": 0.2,
-                "max_tokens": 1000
+                "max_tokens": 2000
             }
             response = requests.post(url, headers=headers, json=payload, timeout=6)
             if response.status_code == 200:

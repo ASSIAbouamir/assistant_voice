@@ -36,7 +36,7 @@ def test_groq_api():
         "Content-Type": "application/json"
     }
     payload = {
-        "model": "llama-3.1-8b-instant",
+        "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
         "messages": [{"role": "user", "content": "Hello, answer in French with one short phrase."}],
         "max_tokens": 50
     }

@@ -11,7 +11,7 @@ headers = {
     "Content-Type": "application/json"
 }
 payload = {
-    "model": "llama-3.1-8b-instant",
+    "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
     "messages": [
         {"role": "system", "content": "You are a helpful assistant. Speak French."},
         {"role": "user", "content": "Raconte moi une blague très courte."}

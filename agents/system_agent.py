@@ -87,10 +87,10 @@ class SystemAgent(BaseAgent):
                     "Content-Type": "application/json"
                 }
                 payload = {
-                    "model": "llama-3.1-8b-instant",
+                    "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                     "messages": [{"role": "user", "content": prompt}],
                     "temperature": 0.1,
-                    "max_tokens": 500
+                    "max_tokens": 1500
                 }
                 res = requests.post(url, headers=headers, json=payload, timeout=6)
                 if res.status_code == 200:

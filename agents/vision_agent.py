@@ -11,6 +11,8 @@ from core.orchestrator import BaseAgent
 from core.vision_tools import VisionTools
 from core.event_bus import global_event_bus
 
+GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
+
 class VisionAgent(BaseAgent):
     """
     Guardian AI Vision & Camera Agent.
@@ -84,17 +86,17 @@ class VisionAgent(BaseAgent):
                     else:
                         response = f"Photo webcam enregistrée à {img_path}, mais l'analyse locale a échoué: {res.get('error')}"
                 else:
-                    # Fallback to online Groq Vision Llama 3.2
+                    # Fallback to online Groq Vision
                     groq_key = os.getenv("GROQ_API_KEY") or ""
                     if groq_key:
-                        logs.append("Sending webcam capture to Groq Vision API (llama-3.2-11b-vision-preview)...")
+                        logs.append(f"Sending webcam capture to Groq Vision API ({GROQ_VISION_MODEL})...")
                         url = "https://api.groq.com/openai/v1/chat/completions"
                         headers = {
                             "Authorization": f"Bearer {groq_key}",
                             "Content-Type": "application/json"
                         }
                         payload = {
-                            "model": "llama-3.2-11b-vision-preview",
+                            "model": GROQ_VISION_MODEL,
                             "messages": [
                                 {
                                     "role": "user",
@@ -105,7 +107,7 @@ class VisionAgent(BaseAgent):
                                 }
                             ],
                             "temperature": 0.5,
-                            "max_tokens": 150
+                            "max_tokens": 1150
                         }
                         response_api = requests.post(url, headers=headers, json=payload, timeout=8)
                         if response_api.status_code == 200:
@@ -157,7 +159,7 @@ class VisionAgent(BaseAgent):
                         f"You MUST format your output strictly as a JSON object: {{\"x\": float, \"y\": float}}"
                     )
                     payload = {
-                        "model": "llama-3.2-11b-vision-preview",
+                        "model": GROQ_VISION_MODEL,
                         "messages": [
                             {
                                 "role": "user",
@@ -168,7 +170,7 @@ class VisionAgent(BaseAgent):
                             }
                         ],
                         "temperature": 0.1,
-                        "max_tokens": 150
+                        "max_tokens": 1150
                     }
                     try:
                         response_api = requests.post(url, headers=headers, json=payload, timeout=8)
@@ -243,14 +245,14 @@ class VisionAgent(BaseAgent):
                 # Fallback to Groq Vision API
                 groq_key = os.getenv("GROQ_API_KEY") or ""
                 if groq_key:
-                    logs.append("Sending screen capture to Groq Vision API (llama-3.2-11b-vision-preview)...")
+                    logs.append(f"Sending screen capture to Groq Vision API ({GROQ_VISION_MODEL})...")
                     url = "https://api.groq.com/openai/v1/chat/completions"
                     headers = {
                         "Authorization": f"Bearer {groq_key}",
                         "Content-Type": "application/json"
                     }
                     payload = {
-                        "model": "llama-3.2-11b-vision-preview",
+                        "model": GROQ_VISION_MODEL,
                         "messages": [
                             {
                                 "role": "user",
@@ -261,7 +263,7 @@ class VisionAgent(BaseAgent):
                             }
                         ],
                         "temperature": 0.5,
-                        "max_tokens": 150
+                        "max_tokens": 1150
                     }
                     try:
                         response_api = requests.post(url, headers=headers, json=payload, timeout=8)
