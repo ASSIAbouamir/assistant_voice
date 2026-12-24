@@ -108,3 +108,7 @@ Guardian AI se distingue par :
 2. L'**AI Permission Manager** comme nouveau standard de sécurité contextuelle.
 3. Le **Desktop Digital Twin** comme interface de connaissance sémantique.
 4. L'équilibre parfait entre autonomie et contrôle humain (niveaux de confiance réglables : *Observateur → Conseiller → Directeur → Autonome*).
+
+## Licence
+
+[MIT](LICENSE)

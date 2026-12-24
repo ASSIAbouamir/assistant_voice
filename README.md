@@ -76,4 +76,4 @@ The tests cover the encryption of local data and check that no credential is wri
 
 **Assia Bouamir** · [GitHub](https://github.com/ASSIAbouamir) · [LinkedIn](https://www.linkedin.com/in/assiabouamir)
 
-No license has been chosen yet, so all rights are reserved for now.
+Released under the [MIT License](LICENSE).
